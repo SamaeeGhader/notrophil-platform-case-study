@@ -1,0 +1,36 @@
+flowchart TB
+    USERS["Students, Advisors, Operators and Managers"]
+    subgraph PRESENTATION["Presentation"]
+        BLADE["Laravel Blade"]
+        WEBUI["JavaScript / jQuery / Axios"]
+        NUXT["NuxtJS tools in WordPress"]
+    end
+    subgraph APP["Laravel Application"]
+        ROUTES["Web and API Routes"]
+        AUTH["Session Auth / Passport / Policies"]
+        CONTROLLERS["Controllers and Form Requests"]
+        MODULES["Domain Modules"]
+        LEGACY["Legacy Components"]
+        JOBS["Queues and Artisan Commands"]
+    end
+    subgraph DATA["Data"]
+        MYSQL[("MySQL")]
+        AUX[("Auxiliary PostgreSQL / MySQL")]
+        REDIS[("Redis: Cache, Locks, Queues")]
+        STORAGE[("File Storage")]
+    end
+    EXT["WordPress · SMS Providers · VoIP · BigBlueButton · Payment Services"]
+    USERS --> BLADE
+    USERS --> NUXT
+    BLADE --> WEBUI --> ROUTES
+    NUXT --> ROUTES
+    ROUTES --> AUTH --> CONTROLLERS
+    CONTROLLERS --> MODULES
+    CONTROLLERS --> LEGACY
+    JOBS --> MODULES
+    JOBS --> LEGACY
+    MODULES --> MYSQL
+    MODULES --> AUX
+    MODULES --> REDIS
+    MODULES --> STORAGE
+    MODULES --> EXT

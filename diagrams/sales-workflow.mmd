@@ -1,0 +1,15 @@
+flowchart TD
+    A["Lead received"] --> B["Normalize and validate"]
+    B --> C{"Duplicate or existing record?"}
+    C -- Yes --> D["Resolve identity / ownership"]
+    C -- No --> E["Create lead"]
+    D --> F["Eligible for assignment?"]
+    E --> F
+    F --> G["Queue / claim workflow"]
+    G --> H["Transactional claim and ownership check"]
+    H --> I["Operator contacts lead"]
+    I --> J["Record call outcome and interaction"]
+    J --> K{"Follow-up required?"}
+    K -- Yes --> L["Schedule follow-up"]
+    K -- No --> M["Close, reserve, or hand off"]
+    L --> G

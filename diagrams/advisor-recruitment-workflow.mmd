@@ -1,0 +1,14 @@
+flowchart TD
+    A["Candidate submits application"] --> B["Profile completion"]
+    B --> C["Documents submitted"]
+    C --> D["Initial review"]
+    D --> E{"Eligible to continue?"}
+    E -- No --> F["Reject / close with status history"]
+    E -- Yes --> G["Schedule examination"]
+    G --> H["Exam attempt and evaluation"]
+    H --> I{"Approved?"}
+    I -- No --> J["Further review / next step"]
+    I -- Yes --> K["Onboarding"]
+    K --> L["Contract lifecycle"]
+    L --> M["Active advisor"]
+    J --> G
